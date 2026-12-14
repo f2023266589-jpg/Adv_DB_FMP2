@@ -1,5 +1,5 @@
-// Paste your own values: Supabase -> Project Settings -> API
+
 window.TJ_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-PUBLIC-KEY" // the anon/public key only. NEVER paste the service_role key here.
+  SUPABASE_URL: "https://opidqmfmfmpupgbawrijxc.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_vbU9dF2EEO_-OYlLND9wAw_Bc5EhC3i"
 };
