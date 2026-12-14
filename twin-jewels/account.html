@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account - TWIN JEWELS</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="twin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="tj">
+<header><div class="navbar"><div class="logo"><a href="index.html"><img src="images/logo.jpg" alt="Twin Jewels"></a></div><div class="navlink"></div></div></header>
+<main>
+  <h1>My Account</h1>
+  <div class="card"><h2>My details</h2>
+    <div class="fgrid"><label>Full name<input id="fn"></label><label>Phone<input id="ph"></label><label>Email<input id="em" disabled></label></div>
+    <label style="display:block;margin:12px 0;font-weight:bold;font-size:13px">Saved address<textarea id="ad" rows="2"></textarea></label>
+    <button class="btn" id="save">Save details</button></div>
+  <h2 style="margin-bottom:10px">My orders</h2><div id="orders">Loading…</div>
+</main>
+<script>
+(async () => {
+  const u = await getUser(); if (!u) return location.href = "login.html?next=account.html";
+  const { data: me } = await sb.from("users").select("*").maybeSingle();
+  if (me) { $("#fn").value = me.full_name; $("#ph").value = me.phone || ""; $("#em").value = me.email; $("#ad").value = me.address || ""; }
+  const { data, error } = await sb.from("orders").select("*, order_items(quantity,price,products(product_name)), payments(payment_method,payment_status)").order("order_date", { ascending: false });
+  if (error) return $("#orders").textContent = error.message;
+  $("#orders").innerHTML = data.length ? data.map(o => { const pay = [].concat(o.payments || [])[0] || {};
+    return `<div class="card"><b>Order #${o.order_id}</b> · ${new Date(o.order_date).toLocaleString()} · <span class="status">${o.order_status}</span>
+    <ul style="margin:8px 0 8px 20px">${o.order_items.map(i => `<li>${i.quantity} × ${esc(i.products?.product_name)} — ${money(i.price)}</li>`).join("")}</ul>
+    <b>Total ${money(o.total_amount)}</b> · ${esc(pay.payment_method || "")} (${pay.payment_status || ""})<br><small>Deliver to: ${esc(o.delivery_address)}</small></div>`; }).join("")
+    : `<div class="card">No orders yet. <a href="shop.html">Start shopping →</a></div>`;
+})();
+$("#save").onclick = async () => {
+  const u = await getUser();
+  const { error } = await sb.from("users").update({ full_name: $("#fn").value, phone: $("#ph").value, address: $("#ad").value }).eq("user_id", u.id);
+  toast(error ? error.message : "Saved ✓", !!error);
+};
+</script>
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop - TWIN JEWELS</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="twin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="tj">
+<header><div class="navbar"><div class="logo"><a href="index.html"><img src="images/logo.jpg" alt="Twin Jewels"></a></div><div class="navlink"></div></div></header>
+<main>
+  <h1 id="title">Our Jewellery</h1>
+  <div class="toolbar"><div id="cats"></div>
+    <input id="q" placeholder="Search jewellery…">
+    <select id="stock"><option value="all">All items</option><option value="in">In stock only</option></select></div>
+  <div id="grid" class="pgrid"><p>Loading…</p></div>
+</main>
+<script>
+let all = [], cat = new URLSearchParams(location.search).get("cat") || "All";
+(async () => {
+  const [{ data: cs }, { data: ps, error }] = await Promise.all([
+    sb.from("categories").select("*").order("category_name"),
+    sb.from("products").select("*, categories(category_name)").order("product_id", { ascending: false })]);
+  if (error) return $("#grid").innerHTML = "<p>Could not load products: " + esc(error.message) + "</p>";
+  all = ps;
+  $("#cats").innerHTML = ["All", ...cs.map(c => c.category_name)].map(n => `<button data-c="${esc(n)}">${esc(n)}</button>`).join(" ");
+  $("#cats").onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; draw(); } };
+  $("#q").oninput = $("#stock").onchange = draw; draw();
+})();
+function draw() {
+  document.querySelectorAll("#cats button").forEach(b => b.classList.toggle("active", b.dataset.c === cat));
+  $("#title").textContent = cat === "All" ? "Our Jewellery" : cat;
+  const q = $("#q").value.toLowerCase(), inOnly = $("#stock").value === "in";
+  const list = all.filter(p => (cat === "All" || p.categories?.category_name === cat) && (!inOnly || p.stock_quantity > 0) &&
+    (p.product_name + " " + (p.description || "")).toLowerCase().includes(q));
+  $("#grid").innerHTML = list.length ? list.map(productCard).join("") : "<p>No jewellery found.</p>";
+}
+</script>
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>

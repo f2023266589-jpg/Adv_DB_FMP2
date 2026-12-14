@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>about-us</title>
+  <link rel="stylesheet" href="aboutstyle.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="images/logo.jpg" alt="logo" />
+      </div>
+
+      <div class="navlink">
+        <a href="index.html">HOME</a>
+        <a href="#" id="us">ABOUT US</a>
+        <a href="trending.html">TRENDING</a>
+        <a href="sales.html">SALES</a>
+        <select class="catego" onchange="navigateToCategory(this)">
+          <option value="">Category</option>
+          <option value="rings.html">Rings</option>
+          <option value="festival.html">Festivals</option>
+          <option value="casual.html">Casuals</option>
+          <option value="karas.html">Karas</option>
+          <option value="bracelet.html">Bracelet</option>
+          <option value="necklace.html">Necklace & Ear-rings</option>
+        </select>
+      </div>
+      <div class="social">
+        <a href="#"> <i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="about-us">
+    <h2><b>Our Journey</b></h2>
+    <p class="story">
+      <b>Four passionate students – Zubiya, Laiba– started TWIN JEWELS as a startup. In just 4 months, we crossed over 100,000 PKR in sales! We celebrated this achievement together.</b>
+    </p>
+    <div class="team-section">
+      <div class="team-member">
+        <img src="images/zubi.jpg" alt="Zubiya" />
+        <div class="member-info">
+          <h3>Zubiya <br />F2023266589</h3>
+          <p>Creative lead and the heart behind our branding. Zubiya ensures every piece reflects elegance and emotion.</p>
+        </div>
+        <br /><br />
+        <a href="#"> <i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+
+      <div class="team-member">
+        <img src="images/laiba.jpg" alt="Laiba" />
+        <div class="member-info">
+          <h3>Laiba <br />F2023266585</h3>
+          <p>Handles customer relations and manages all communication channels. Friendly, reliable, and focused on service.</p>
+        </div>
+        <br /><br />
+        <a href="#"> <i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script>
+    function navigateToCategory(select) {
+      const page = select.value;
+      if (page) {
+        window.location.href = page;
+      }
+    }
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>
+<link rel="stylesheet" href="twin.css">
+</body>
+</html>

@@ -1,0 +1,388 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   
+}
+
+
+/* Header */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(0, 0, 0);
+  padding: 10px 30px;
+  height: 90px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: black;
+ z-index: 999;
+ border-bottom: 2px solid rgb(63, 62, 62);
+}
+
+.logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+}
+
+.navlink a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: bold;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+.catego {
+  font-size: 18px;         
+  padding: 10px 15px;    
+  width: 250px;            
+  border-radius: 5px;     
+  border: 1px solid #aaa;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+}
+.social a {
+  color: white; /* Make icon white */
+  font-size: 28px; /* Increase icon size */
+  margin-left: 15px; /* Spacing between icons */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.logo img:hover{
+transform: translatey(-3px);
+}
+.social i:hover{
+    transform: translatey(-3px);
+}
+
+.social a:hover {
+  color: #d4af37; 
+  transform: scale(1.2);
+}
+.navlink a:hover {
+  color: rgb(192, 191, 191);
+  border-bottom: 2px solid gold;
+}
+#us{
+  border-bottom: 2px solid orange;
+}
+.about-us {
+  padding: 50px 20px;
+  background-color:black;
+  text-align: center;
+ color: rgb(255, 255, 255);
+}
+
+.about-us h2 {
+  font-size: 2.9rem;
+  color: #9b7700;
+  margin-bottom: 20px;
+  margin-top: 90px;
+}
+
+.about-us .story {
+  font-size: 1.1rem;
+  max-width: 800px;
+  margin: 0 auto 30px;
+  color: rgb(255, 255, 255);
+}
+
+.achievement-pic {
+  width: 90%;
+  max-width: 500px;
+  border-radius: 10px;
+  margin-bottom: 50px;
+  box-shadow: 0 4px 10px rgba(247, 241, 241, 0.1);
+  border: 3px solid rgb(138, 103, 7);
+  margin-left: 30px;
+  transition: transform 0.25s ease-in 0.1s;
+  box-shadow: 3px 3px 3px 3px rgb(241, 201, 88);
+}
+ .achievement-pic:hover{
+  transform: translatey(-9px);
+  cursor: pointer;
+} 
+
+.team-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.team-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  padding: 60px 20px;
+}
+
+.team-member {
+  width: 45%;
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+  border-radius: 20px;
+  transition: transform 1s;
+}
+
+.img-container {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.team-member img {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgb(255, 255, 255);
+  margin-left: 20px;
+  transition: transform 2s ease;
+  z-index: 2;
+  position: relative;
+}
+
+
+
+.member-info {
+  position: absolute;
+  left: 240px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  z-index: 1;
+}
+.team-member a{
+text-decoration: none;
+font-size: 1.5rem;
+color: #9b7700;
+opacity: 1;
+padding-left: 1rem;
+}
+.team-member i:hover{
+  color: white;
+  transform: translateY(-3px);
+}
+
+.member-info h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: rgb(165, 128, 9);
+ 
+}
+
+.member-info p {
+  font-size: 1rem;
+  color: #ecd3ae;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.team-member img:hover {
+  transform: translateX(-175px);
+  cursor: pointer;
+  box-shadow: 3px 3px 3px 3px rgba(236, 180, 60, 0.5);
+}
+
+.team-member img:hover +.member-info {
+  opacity: 1;
+}
+
+
+/* Footer Main Container */
+footer {
+  background-color: #000000;
+  color: white;
+  padding: 40px 20px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-top: 2px solid rgb(34, 34, 34);
+  
+}
+
+/* Flex container for 4 columns */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Each footer column */
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Column Headings */
+.footer-column h4 {
+  color: rgb(253, 237, 147);
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  border-bottom: 1px solid gold;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Footer links */
+.footer-column a {
+  display: block;
+  color: #aaa;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 0.95rem;
+  transition: color 0.3s, text-decoration-color 0.3s;
+}
+
+.footer-column a:hover {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: gold;
+}
+
+/* App download section */
+.store-icon {
+  width: 120px;
+  margin: 10px 0;
+}
+
+.footer-column a i.fa-google-play {
+  font-size: 38px;      
+  color: white;          
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: inline-block;
+  margin-top: 10px;
+  /* transition: transform 0.3s, background-color 0.3s; */
+}
+
+/* Social icons */
+.social-icons a {
+  color: white;
+  font-size: 22px;
+  margin-right: 15px;
+   font-size: 1rem;
+  /* transition: transform 0.3s ease, color 0.3s ease; */
+}
+
+.social-icons a:hover {
+  color: rgb(250, 157, 36);
+}
+
+/* Bottom copyright line */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 30px;
+}
+@media (max-width: 992px) {
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+  }
+
+  .navlink {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .navlink a {
+    display: block;
+    margin: 10px 0;
+    font-size: 1rem;
+  }
+
+  .catego {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .team-member {
+    width: 90%;
+    height: auto;
+    flex-direction: column;
+  }
+
+  .team-member img {
+    margin: auto;
+    transform: none !important;
+  }
+
+  .member-info {
+    position: static;
+    transform: none;
+    opacity: 1;
+    text-align: center;
+    margin-top: 15px;
+  }
+
+  .achievement-pic {
+    margin: 20px auto;
+    width: 100%;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-column {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-us h2 {
+    font-size: 2rem;
+  }
+
+  .about-us .story {
+    font-size: 0.95rem;
+  }
+
+  .navlink a {
+    font-size: 0.9rem;
+  }
+
+  .team-member img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .member-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .member-info p {
+    font-size: 0.9rem;
+  }
+
+  .footer-column h4 {
+    font-size: 1rem;
+  }
+
+  .footer-column a {
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom {
+    font-size: 0.75rem;
+  }
+}

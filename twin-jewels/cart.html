@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart - TWIN JEWELS</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="twin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="tj">
+<header><div class="navbar"><div class="logo"><a href="index.html"><img src="images/logo.jpg" alt="Twin Jewels"></a></div><div class="navlink"></div></div></header>
+<main>
+  <h1>Your Cart</h1>
+  <div class="card" id="items">Loading…</div>
+  <div class="card" id="checkout" style="display:none">
+    <h2>Checkout</h2><p style="margin-bottom:10px">Total: <b id="total"></b></p>
+    <div class="fgrid">
+      <label>Delivery address<textarea id="addr" rows="3" placeholder="House, street, city"></textarea></label>
+      <label>Payment method<select id="method"><option>Cash on Delivery</option><option>Bank Transfer</option><option>Card</option></select></label></div>
+    <p style="font-size:13px;color:#777;margin:8px 0">Payments are recorded as “Pending”. No real payment gateway is connected in this version.</p>
+    <button class="btn" id="place">Place order</button>
+  </div>
+</main>
+<script>
+let rows = [];
+(async () => { const u = await getUser(); if (!u) return location.href = "login.html?next=cart.html";
+  const { data } = await sb.from("users").select("address").maybeSingle(); $("#addr").value = data?.address || ""; load(); })();
+async function load() {
+  const { data, error } = await sb.from("cart_items").select("cart_item_id,quantity,products(product_id,product_name,price,image,stock_quantity)").order("cart_item_id");
+  if (error) return $("#items").textContent = error.message;
+  rows = data;
+  if (!rows.length) { $("#checkout").style.display = "none"; return $("#items").innerHTML = `Your cart is empty. <a href="shop.html">Browse jewellery →</a>`; }
+  $("#items").innerHTML = rows.map(r => { const p = r.products; return `<div class="cartrow"><img src="${esc(p.image || PLACEHOLDER)}" onerror="this.src='${PLACEHOLDER}'">
+    <div class="nm"><b>${esc(p.product_name)}</b><br>${money(p.price)} · ${p.stock_quantity} in stock${r.quantity > p.stock_quantity ? ' <span style="color:#b3261e">(not enough stock)</span>' : ""}</div>
+    <div class="qty"><button onclick="chg(${r.cart_item_id},${r.quantity - 1})">−</button> <b>${r.quantity}</b> <button onclick="chg(${r.cart_item_id},${r.quantity + 1})">+</button></div>
+    <b>${money(p.price * r.quantity)}</b><button class="btn red" onclick="del(${r.cart_item_id})">Remove</button></div>`; }).join("");
+  $("#total").textContent = money(rows.reduce((s, r) => s + r.products.price * r.quantity, 0));
+  $("#checkout").style.display = "block"; refreshCartCount();
+}
+async function chg(id, q) { if (q < 1) return del(id); const { error } = await sb.from("cart_items").update({ quantity: q }).eq("cart_item_id", id); if (error) toast(error.message, true); load(); }
+async function del(id) { await sb.from("cart_items").delete().eq("cart_item_id", id); load(); }
+$("#place").onclick = async () => {
+  $("#place").disabled = true;
+  const { data, error } = await sb.rpc("place_order", { p_address: $("#addr").value, p_method: $("#method").value });
+  $("#place").disabled = false;
+  if (error) return toast(error.message, true);
+  toast("Order #" + data + " placed! 🎉"); setTimeout(() => location.href = "account.html", 1200);
+};
+</script>
+<footer id="site-footer"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>

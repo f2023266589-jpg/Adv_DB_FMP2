@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TWIN JEWELS - Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="twin.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="images/logo.jpg" alt="logo" />
+      </div>
+
+      <div class="navlink" id="navbar">
+        <a href="#" id="home">HOME</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="trending.html">TRENDING</a>
+        <a href="sales.html">SALES</a>
+        <select class="catego" onchange="scrollToSection(this)">
+          <option value="">Select</option>
+          <option value="#category-section">Categories</option>
+          <option value="#features">Features</option>
+          <option value="#new_launch">New Arrivals</option>
+          <option value="#reviews">Reviews</option>
+        </select>
+      </div>
+
+      <div class="social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/at__jewels/"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <video
+        class="hero-video"
+        src="videos/trendvid1.mov"
+        autoplay
+        muted
+        loop
+        playsinline
+      ></video>
+      <div class="hero-text">
+        <h2>WELCOME TO <br /><i>TWIN-JEWELS</i></h2>
+        <h3>YOUR SPARKLE, YOUR STORY!</h3>
+        
+      </div>
+      <a href="https://wa.me/923014348468" target="_blank" class="whatsapp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+    <div class="section-divider"></div>
+  </header>
+
+  <!-- Sliding Images Section -->
+  <section class="slidingpics">
+    <div class="slide-track">
+      <img src="images/img1.jpg" class="slide" alt="" />
+      <img src="images/img3.jpg" class="slide" alt="" />
+      <img src="images/img5.jpg" class="slide" alt="" />
+      <img src="images/img4.jpg" class="slide" alt="" />
+      <img src="images/img2.jpg" class="slide" alt="" />
+      <img src="images/img1.jpg" class="slide" alt="" />
+      <img src="images/img3.jpg" class="slide" alt="" />
+      <img src="images/img5.jpg" class="slide" alt="" />
+      <img src="images/img2.jpg" class="slide" alt="" />
+      <img src="images/img4.jpg" class="slide" alt="" />
+      <img src="images/img1.jpg" class="slide" alt="" />
+      <img src="images/img3.jpg" class="slide" alt="" />
+      <img src="images/img5.jpg" class="slide" alt="" />
+      <img src="images/img2.jpg" class="slide" alt="" />
+      <img src="images/img4.jpg" class="slide" alt="" />
+    </div>
+
+    <div class="text-ticker">
+      <div class="ticker-track">
+        <span>✨ Shine Bright with TWIN JEWELS</span>
+        <span>💍 Elegant Designs | ⚡ Fast Delivery | 💎 Premium Quality</span>
+        <span>❤️ Trusted by Thousands</span>
+        <span>🎁 Special Offers Await You!</span>
+         <span>✨ Shine Bright with TWIN JEWELS</span>
+        <span>💍 Elegant Designs | ⚡ Fast Delivery | 💎 Premium Quality</span>
+        <span>❤️ Trusted by Thousands</span>
+        <span>🎁 Special Offers Await You!</span>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+  </section>
+
+  <!-- Explore Section -->
+  <div class="explore">
+    <h2 id="explore">Explore</h2>
+    <p class="new-line">
+      "Discover timeless treasures tailored to your vibe — shop your sparkle
+      today!"
+    </p>
+  </div>
+
+  <!-- Categories Section -->
+  <section class="category-section" id="category-section">
+    <div class="cat"><img src="images/catring.jpg" alt="Rings" />
+      <div class="textover"><h3>Rings</h3><a href="shop.html?cat=Rings"><button>shop</button></a></div>
+    </div>
+    <div class="cat"><img src="images/neck4.jpg" alt="Earrings" />
+      <div class="textover"><h3>Earrings</h3><a href="shop.html?cat=Earrings"><button>shop</button></a></div>
+    </div>
+    <div class="cat"><img src="images/catneck.jpeg" alt="Necklaces" />
+      <div class="textover"><h3>Necklaces</h3><a href="shop.html?cat=Necklaces"><button>shop</button></a></div>
+    </div>
+    <div class="cat"><img src="images/catbrac.jpeg" alt="Bracelets" />
+      <div class="textover"><h3>Bracelets</h3><a href="shop.html?cat=Bracelets"><button>shop</button></a></div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2>Why Shop with TWIN JEWELS?</h2>
+    <div class="feature-grid">
+      <div class="feature-box">
+        <i class="fa-solid fa-gem"></i>
+        <h4>Premium Quality</h4>
+        <p>Handpicked and crafted with precision.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h4>Fast Delivery</h4>
+        <p>We deliver across Pakistan within 3-5 days.</p>
+      </div>
+      <div class="feature-box">
+        <i class="fa-solid fa-hand-holding-heart"></i>
+        <h4>Customer First</h4>
+        <p>24/7 support and easy returns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review & Footer omitted here for brevity but will be added in the next message -->
+  <!-- New Arrivals Section -->
+  <section class="new_launch" id="new_launch">
+    <h2 id="new-heading">New Arrivals</h2>
+    <p class="new-line">"Step into the spotlight with our latest collection, where style meets sophistication and elegance shines through."</p>
+    <div class="display-images pgrid" id="display-images" style="padding:20px 5%"><p>Loading…</p></div>
+    <p style="text-align:center;margin:10px"><a href="shop.html"><button class="new-btn">See all jewellery →</button></a></p>
+  </section>
+
+  <!-- Review Section -->
+  <section class="review-section" id="reviews">
+    <h2 class="review-heading">Customer Reviews</h2>
+    <p class="review-subtitle">"Hear what our happy customers have to say!"</p>
+
+    <div class="review-container">
+      <div class="review-card">
+        <img src="images/zubi.jpg" alt="Customer" class="review-img" />
+        <h4>Zubiya</h4>
+        <p class="stars">★★★★★</p>
+        <p class="review-text">
+          Absolutely love the ring I got! It’s elegant and fits perfectly. Fast delivery too!
+        </p>
+      </div>
+      <div class="review-card">
+        <img src="images/khuzi.jpg" alt="Customer" class="review-img" />
+        <h4>Khuzaima</h4>
+        <p class="stars">★★★★★</p>
+        <p class="review-text">Bought a bangle for my friend – she adores it! Great craftsmanship.</p>
+      </div>
+      <div class="review-card">
+        <img src="images/laiba.jpg" alt="Customer" class="review-img" />
+        <h4>Laiba</h4>
+        <p class="stars">★★★★★</p>
+        <p class="review-text">
+          The bracelet was exactly as shown. Packaging was beautiful. Highly recommend!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Gallery -->
+  <section class="insta-gallery">
+    <h2>Instagram Feed</h2>
+    <p>Follow Us For Updates, Exclusive, Discounts, And More!</p>
+    <div class="insta-images">
+      <a href="https://www.instagram.com/at__jewels/" target="_blank" class="insta-img">
+        <img src="images/img6.jpg" alt="Insta Post 1" />
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+      <a href="https://www.instagram.com/at__jewels/" target="_blank" class="insta-img">
+        <img src="images/img7.jpg" alt="Insta Post 2" />
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+      <a href="https://www.instagram.com/at__jewels/" target="_blank" class="insta-img">
+        <img src="images/img8.jpg" alt="Insta Post 3" />
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+      <a href="https://www.instagram.com/at__jewels/" target="_blank" class="insta-img">
+        <img src="images/img9.jpg" alt="Insta Post 4" />
+        <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script><script src="common.js"></script>
+  <script>
+    (async () => {
+      const { data, error } = await sb.from("products").select("*, categories(category_name)").order("product_id", { ascending: false }).limit(8);
+      $("#display-images").innerHTML = error ? "<p>Connect Supabase in config.js to see products.</p>" : (data.length ? data.map(productCard).join("") : "<p>New jewellery coming soon.</p>");
+    })();
+  </script>
+</body>
+</html>

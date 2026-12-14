@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up - TWIN JEWELS</title><link rel="stylesheet" href="logsign.css"><link rel="stylesheet" href="twin.css"></head>
+<body><div class="form-container"><div class="form-box">
+  <div class="logo"><img src="images/logo.jpg" alt="Twin Jewels"><h2>TWIN JEWELS</h2></div>
+  <h3>Create an Account</h3><p class="msg" id="msg"></p>
+  <form id="f"><input type="text" id="name" placeholder="Full Name" required><input type="email" id="email" placeholder="Email" required>
+  <input type="password" id="pw" placeholder="Password (min 6 characters)" minlength="6" required><button type="submit">Sign Up</button></form>
+  <p class="form-footer">Already have an account? <a href="login.html">Login here</a></p>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+$("#f").onsubmit = async e => { e.preventDefault();
+  const { data, error } = await sb.auth.signUp({ email: $("#email").value.trim(), password: $("#pw").value, options: { data: { full_name: $("#name").value.trim() } } });
+  const m = $("#msg"); if (error) return m.textContent = error.message;
+  if (data.session) return location.href = "index.html";
+  m.className = "msg ok"; m.textContent = "Account created! Check your email to confirm, then log in."; };
+</script></body></html>

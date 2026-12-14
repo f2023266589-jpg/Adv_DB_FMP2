@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard - TWIN JEWELS</title><link rel="stylesheet" href="twin.css">
+<style>body{font-family:'Segoe UI',sans-serif;background:#f2f2f2;padding-top:80px;margin:0}main{max-width:1150px;margin:0 auto;padding:20px}</style></head>
+<body>
+<div class="adminbar"><b>💎 TWIN JEWELS · Admin</b><span><a href="index.html">View store</a><a href="#" id="logout">Logout</a></span></div>
+<main id="app"><p>Checking access…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+let cats = [], prods = [], orders = [], editing = null, tab = "overview";
+const STATUS = ["Pending","Shipped","Delivered","Cancelled"], PAY = ["Pending","Paid","Failed"];
+$("#logout").onclick = async e => { e.preventDefault(); await sb.auth.signOut(); location.href = "login.html"; };
+(async () => {
+  const u = await getUser(); if (!u) return location.href = "login.html?next=admin.html";
+  if (!(await isAdmin(u))) return $("#app").innerHTML = '<div class="card"><h2>Admins only</h2><p>This account is not an admin. Add it with the last line of <b>sql/02_admin_dashboard.sql</b>.</p></div>';
+  await loadAll(); show();
+})();
+async function loadAll() {
+  const [c, p, o] = await Promise.all([
+    sb.from("categories").select("*").order("category_name"),
+    sb.from("products").select("*, categories(category_name)").order("product_id", { ascending: false }),
+    sb.from("orders").select("*, users(full_name,email,phone), order_items(quantity,price,products(product_name)), payments(payment_method,payment_status)").order("order_date", { ascending: false })]);
+  cats = c.data || []; prods = p.data || []; orders = o.data || [];
+  const err = c.error || p.error || o.error; if (err) toast(err.message, true);
+}
+function show() {
+  $("#app").innerHTML = '<div class="tabs">' + [["overview","Overview"],["products","Products"],["categories","Categories"],["orders","Orders"]].map(([k, n]) => '<button class="' + (tab === k ? "active" : "") + '" onclick="tab=\'' + k + '\';show()">' + n + "</button>").join("") + '</div><div id="tab"></div>';
+  ({ overview, products, categories, ordersTab })[tab]();
+}
+function overview() {
+  const live = orders.filter(o => o.order_status !== "Cancelled");
+  $("#tab").innerHTML = '<div class="stats">' + [["Products", prods.length], ["Low / out of stock", prods.filter(p => p.stock_quantity <= 3).length], ["Orders", orders.length], ["Pending orders", orders.filter(o => o.order_status === "Pending").length], ["Revenue (not cancelled)", money(live.reduce((s, o) => s + Number(o.total_amount), 0))]].map(([n, v]) => '<div class="stat">' + n + "<b>" + v + "</b></div>").join("") + '</div>' +
+    '<div class="card"><h3>Low stock (3 or fewer)</h3>' + (prods.filter(p => p.stock_quantity <= 3).map(p => esc(p.product_name) + " — <b>" + p.stock_quantity + "</b>").join("<br>") || "All good ✓") + "</div>";
+}
+function products() {
+  const e = editing ? prods.find(p => p.product_id === editing) : {};
+  $("#tab").innerHTML = '<div class="card"><h3>' + (editing ? "Edit jewellery item" : "Add new jewellery item") + '</h3><div class="fgrid">' +
+    '<label>Name<input id="pn" value="' + esc(e.product_name) + '"></label>' +
+    '<label>Category<select id="pc">' + cats.map(c => '<option value="' + c.category_id + '"' + (c.category_id === e.category_id ? " selected" : "") + ">" + esc(c.category_name) + "</option>").join("") + "</select></label>" +
+    '<label>Price (Rs.)<input id="pp" type="number" min="0" step="0.01" value="' + (e.price ?? "") + '"></label>' +
+    '<label>Stock quantity<input id="ps" type="number" min="0" value="' + (e.stock_quantity ?? 0) + '"></label>' +
+    '<label>Photo (upload)<input id="pf" type="file" accept="image/*"></label>' +
+    '<label>…or image link<input id="pi" value="' + esc(e.image) + '" placeholder="https://…"></label></div>' +
+    '<label style="display:block;margin:12px 0;font-weight:bold;font-size:13px">Description<textarea id="pd" rows="2">' + esc(e.description) + "</textarea></label>" +
+    '<button class="btn" id="saveP">' + (editing ? "Save changes" : "Add item") + "</button> " + (editing ? '<button class="btn alt" onclick="editing=null;products()">Cancel</button>' : "") + "</div>" +
+    '<div class="card tablewrap"><table class="t"><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>' +
+    prods.map(p => '<tr><td><img src="' + esc(p.image || PLACEHOLDER) + '" onerror="this.src=\'' + PLACEHOLDER + '\'"></td><td>' + esc(p.product_name) + "</td><td>" + esc(p.categories?.category_name) + "</td><td>" + money(p.price) +
+      '</td><td><input type="number" min="0" style="width:75px" value="' + p.stock_quantity + '" onchange="setStock(' + p.product_id + ',this.value)"></td><td><button class="btn alt" onclick="editing=' + p.product_id + ';products();scrollTo(0,0)">Edit</button> <button class="btn red" onclick="delP(' + p.product_id + ')">Delete</button></td></tr>').join("") + "</table></div>";
+  $("#saveP").onclick = saveP;
+}
+async function saveP() {
+  const btn = $("#saveP"); btn.disabled = true;
+  try {
+    let image = $("#pi").value.trim(); const f = $("#pf").files[0];
+    if (f) { const path = Date.now() + "-" + f.name.replace(/[^\w.\-]/g, "_");
+      const up = await sb.storage.from("product-images").upload(path, f); if (up.error) throw up.error;
+      image = sb.storage.from("product-images").getPublicUrl(path).data.publicUrl; }
+    const row = { product_name: $("#pn").value.trim(), category_id: +$("#pc").value, price: +$("#pp").value, stock_quantity: +$("#ps").value, description: $("#pd").value.trim(), image: image || null };
+    if (!row.product_name || !row.category_id || $("#pp").value === "") throw new Error("Name, category and price are required");
+    const { error } = editing ? await sb.from("products").update(row).eq("product_id", editing) : await sb.from("products").insert(row);
+    if (error) throw error;
+    toast(editing ? "Item updated ✓" : "Item added ✓"); editing = null; await loadAll(); products();
+  } catch (e) { toast(e.message, true); btn.disabled = false; }
+}
+async function setStock(id, v) { const { error } = await sb.from("products").update({ stock_quantity: +v }).eq("product_id", id); toast(error ? error.message : "Stock updated ✓", !!error); loadAll(); }
+async function delP(id) {
+  if (!confirm("Delete this item?")) return;
+  const { error } = await sb.from("products").delete().eq("product_id", id);
+  if (error) return toast(error.code === "23503" ? "This item is in past orders, so it can't be deleted. Set its stock to 0 instead." : error.message, true);
+  toast("Deleted ✓"); await loadAll(); products();
+}
+function categories() {
+  $("#tab").innerHTML = '<div class="card"><h3>Add category</h3><input id="cn" placeholder="e.g. Anklets" style="max-width:300px"> <button class="btn" id="addC">Add</button></div><div class="card"><table class="t">' +
+    cats.map(c => "<tr><td>" + esc(c.category_name) + '</td><td><button class="btn alt" onclick="renC(' + c.category_id + ')">Rename</button> <button class="btn red" onclick="delC(' + c.category_id + ')">Delete</button></td></tr>').join("") + "</table></div>";
+  $("#addC").onclick = async () => { const n = $("#cn").value.trim(); if (!n) return; const { error } = await sb.from("categories").insert({ category_name: n }); if (error) return toast(error.message, true); await loadAll(); categories(); };
+}
+async function renC(id) { const n = prompt("New name?"); if (!n) return; const { error } = await sb.from("categories").update({ category_name: n.trim() }).eq("category_id", id); if (error) return toast(error.message, true); await loadAll(); categories(); }
+async function delC(id) { if (!confirm("Delete this category?")) return; const { error } = await sb.from("categories").delete().eq("category_id", id); if (error) return toast(error.code === "23503" ? "This category still has products." : error.message, true); await loadAll(); categories(); }
+function ordersTab() {
+  $("#tab").innerHTML = orders.length ? orders.map(o => { const p = [].concat(o.payments || [])[0] || {};
+    return '<div class="card"><b>Order #' + o.order_id + "</b> · " + new Date(o.order_date).toLocaleString() + " · <b>" + money(o.total_amount) + "</b><br>" +
+    esc(o.users?.full_name) + " · " + esc(o.users?.email) + " · " + esc(o.users?.phone || "no phone") + "<br><small>" + esc(o.delivery_address) + '</small><ul style="margin:8px 0 8px 20px">' +
+    o.order_items.map(i => "<li>" + i.quantity + " × " + esc(i.products?.product_name) + " @ " + money(i.price) + "</li>").join("") + "</ul>" +
+    'Order: <select id="os' + o.order_id + '">' + STATUS.map(s => "<option" + (s === o.order_status ? " selected" : "") + ">" + s + "</option>").join("") + "</select> " +
+    esc(p.payment_method) + ': <select id="ps' + o.order_id + '">' + PAY.map(s => "<option" + (s === p.payment_status ? " selected" : "") + ">" + s + "</option>").join("") + '</select> <button class="btn" onclick="saveO(' + o.order_id + ')">Save</button></div>'; }).join("") : '<div class="card">No orders yet.</div>';
+}
+async function saveO(id) {
+  const { error } = await sb.rpc("admin_update_order", { p_order: id, p_status: $("#os" + id).value, p_payment: $("#ps" + id).value });
+  toast(error ? error.message : "Order updated ✓", !!error); await loadAll(); ordersTab();
+}
+</script></body></html>

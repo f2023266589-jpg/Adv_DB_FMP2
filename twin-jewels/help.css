@@ -1,0 +1,175 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffffff, #bdbbb9);
+      color: #333;
+    }
+
+  .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: black;
+  height: 80px;
+  padding: 0 40px;
+}
+
+/* Group logo and home link */
+.left-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 100%;
+}
+
+.navlink a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: color 0.3s, border-bottom 0.3s;
+}
+
+.navlink a i {
+  margin-right: 8px;
+}
+
+.navlink a:hover {
+  color: rgb(192, 191, 191);
+  border-bottom: 2px solid gold;
+}
+
+/* Centered Help text */
+.center-text {
+  flex-grow: 1;
+  text-align: center;
+}
+
+.center-text h3 {
+  color: white;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+    .support-section {
+      padding: 50px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .support-section h2 {
+      color: #000000;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 8px;
+      font-size: 1.6rem;
+    }
+
+    .support-section p {
+      margin-bottom: 25px;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    footer {
+      background-color: #111;
+      color: #ccc;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      border-top: 2px solid #d4af37;
+    }
+
+    .highlight {
+      color: #b30000;
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 15px 20px;
+  }
+
+  .left-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .center-text {
+    text-align: left;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .center-text h3 {
+    font-size: 1rem;
+  }
+
+  .support-section {
+    padding: 30px 15px;
+  }
+
+  .support-section h2 {
+    font-size: 1.4rem;
+  }
+
+  .support-section p {
+    font-size: 0.95rem;
+  }
+
+  .navlink a {
+    font-size: 1rem;
+  }
+
+  .logo img {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .logo img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .center-text h3 {
+    font-size: 0.95rem;
+  }
+
+  .navlink a {
+    font-size: 0.95rem;
+  }
+
+  .support-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .support-section p {
+    font-size: 0.9rem;
+  }
+
+  footer {
+    font-size: 0.8rem;
+    padding: 20px 10px;
+  }
+}

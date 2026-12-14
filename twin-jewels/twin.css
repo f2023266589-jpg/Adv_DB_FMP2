@@ -1,0 +1,37 @@
+/* Twin Jewels extra styles (loaded after each page's own css) */
+body.tj{padding-top:100px;min-height:100vh;display:flex;flex-direction:column}
+body.tj main{flex:1;max-width:1150px;width:100%;margin:0 auto;padding:20px}
+.navlink{display:flex;flex-wrap:wrap;gap:4px}.authbox{display:flex;gap:14px;align-items:center}
+.authbox a{color:#fff;text-decoration:none;font-weight:bold;font-size:14px;padding:6px 10px;border:1px solid #777;border-radius:6px}
+.authbox a.gold{background:#d4af37;color:#000;border-color:#d4af37}.authbox a:hover{border-color:#d4af37}
+#cart-count{background:#d4af37;color:#000;border-radius:10px;padding:0 7px}
+#tj-toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%) translateY(90px);background:#222;color:#fff;padding:12px 22px;border-radius:8px;z-index:9999;transition:.3s}
+#tj-toast.show{transform:translateX(-50%)}#tj-toast.bad{background:#b3261e}
+.setup-warn{background:#fff3cd;color:#664d03;text-align:center;padding:8px;position:relative;z-index:1000;margin-top:80px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}.toolbar button,.toolbar input,.toolbar select{padding:9px 14px;border-radius:6px;border:1px solid #999;font-size:15px;background:#fff}
+.toolbar button.active{background:#000;color:#d4af37;border-color:#000}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.pcard{background:#fff;border-radius:10px;padding:12px;box-shadow:0 2px 10px #0002;text-align:center;display:flex;flex-direction:column;gap:4px}
+.pcard img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.pcard small{color:#888}
+.pcard .desc{font-size:13px;color:#555;min-height:34px}.pcard .price{font-weight:bold;font-size:18px}
+.pcard button,.btn{background:#000;color:#d4af37;border:0;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:15px}
+.pcard button:disabled{opacity:.4;cursor:not-allowed}.btn.alt{background:#eee;color:#000}.btn.red{background:#b3261e;color:#fff}
+.tag{font-size:12px;border-radius:10px;padding:2px 10px;align-self:center}.tag.in{background:#d9f2e1;color:#146c2e}.tag.low{background:#fff0cc;color:#8a5a00}.tag.out{background:#fde0dd;color:#b3261e}
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 2px 10px #0002;margin-bottom:18px}
+.card h2,.card h3{margin-bottom:10px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td{padding:8px;border-bottom:1px solid #ddd;text-align:left;vertical-align:middle}
+table.t img{width:48px;height:48px;object-fit:cover;border-radius:6px}.tablewrap{overflow-x:auto}
+.cartrow{display:flex;gap:14px;align-items:center;border-bottom:1px solid #ddd;padding:10px 0;flex-wrap:wrap}
+.cartrow img{width:70px;height:70px;object-fit:cover;border-radius:8px}.cartrow .nm{flex:1;min-width:140px}
+.qty button{width:30px;height:30px;border:1px solid #999;background:#fff;border-radius:5px;cursor:pointer}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fgrid label{display:flex;flex-direction:column;font-size:13px;gap:4px;font-weight:bold}
+.fgrid input,.fgrid select,.fgrid textarea,.card textarea,.card select,.card input{padding:9px;border:1px solid #aaa;border-radius:6px;font-size:15px;font-family:inherit;width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:#000;color:#fff;border-radius:10px;padding:18px}.stat b{display:block;font-size:28px;color:#d4af37}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{padding:10px 20px;border:0;border-radius:6px;background:#ddd;cursor:pointer;font-weight:bold}
+.tabs button.active{background:#000;color:#d4af37}
+.adminbar{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;position:fixed;top:0;left:0;right:0;z-index:99}
+.adminbar a{color:#d4af37;margin-left:16px;text-decoration:none;font-weight:bold}
+.status{padding:2px 10px;border-radius:10px;font-size:12px;background:#eee}.pre{background:#fff3cd}
+.form-box .msg{font-size:14px;margin-bottom:10px;color:#b3261e}.form-box .msg.ok{color:#146c2e}
